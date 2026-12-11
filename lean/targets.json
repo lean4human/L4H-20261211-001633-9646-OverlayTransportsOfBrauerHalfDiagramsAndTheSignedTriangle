@@ -24,6 +24,30 @@
           "value": "这些传输是 Brauer 主因子夹心矩阵的非零元。负三角形是符号障碍以及奇指标族中 3-圈的来源。\n\n两个匹配的叠加是路与圈的并,这足以在贯穿集相同或相差一个顶点时读出传输。三角形的符号则通过沿三个贯穿集之间的叠加路径计算得到。"
         }
       },
+      "review": {
+        "boundary_cases": "$S$ may be empty ($r=2$). $T_K\\cap T_L$ vertices are isolated in the overlay and transport to themselves.",
+        "correspondence": {
+          "conclusion": "Nonzero transport, identity for equal through sets, inverse under reversal, and triangle sign product $-1$.",
+          "correspondence": "Half diagrams are involutions of Fin n: the fixed points are the through set and the 2-cycles are the complement matching. This is a bijective encoding of the definition in §1. The overlay is the union of both matchings. Nonzero transport is encoded as a unique connected through vertex in each direction, and identity transport for equal through sets is stated explicitly. 'Differ by one vertex' is encoded as equal cardinality with an intersection one smaller. For the triangle, the hypotheses on a, b, c and S match the source (distinct, outside S). The sign uses the inversion count in the increasing labellings, which is the sign of the labelled transport in 𝔖_r. The conclusion is a product of −1 over any transport functions, which are uniquely determined on the through sets.",
+          "definitions": "A Brauer half diagram on $\\{0,\\dots,n-1\\}$: a through set $T$ ($r$-subset) and a perfect matching of its complement. Overlay of $K$, $L$: the multigraph on $\\{0,\\dots,n-1\\}$ with the complement-matching edges of both. Transport $p_{K,L}$: if each through vertex of $K$ is connected in the overlay to exactly one through vertex of $L$, the induced bijection $T_K\\to T_L$ (an element of $\\Sym_r$ via the increasing labellings); otherwise $0$. Sign of a transport: sign of that element of $\\Sym_r$.",
+          "hypotheses": "As in quantifiers; the complement matchings are arbitrary.",
+          "reviewer": "site-review-JrlFP5kFV_jBckoKaqGRW4Ufa9ezjRIY_aB0jz2DWJ4",
+          "scope": "Original curated target direct-2024ccd46ed1c3ba6da249cc / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "A Brauer half diagram on $\\{0,\\dots,n-1\\}$ is a through set $T$ (an $r$-subset) together with a perfect matching of its complement. The overlay of $K,L$ is the multigraph on $\\{0,\\dots,n-1\\}$ formed by the matching edges of both. The transport $p_{K,L}$ is the bijection $T_K\\to T_L$ (an element of $\\Sym_r$ via increasing labellings) if each through vertex of $K$ is connected in the overlay to exactly one through vertex of $L$, and $0$ otherwise; its sign is the sign of that permutation. (i) If $T_K=T_L$, or $|T_K|=|T_L|$ and $|T_K\\cap T_L|=|T_K|-1$, then the transport is nonzero in both directions, reversal gives the inverse, and equal through sets give the identity. (ii) If $a,b,c$ are distinct points outside $S$ and $K_1,K_2,K_3$ have through sets $S\\cup\\{a,b\\}$, $S\\cup\\{a,c\\}$, $S\\cup\\{b,c\\}$, then $\\operatorname{sgn}p_{K_1,K_2}\\operatorname{sgn}p_{K_2,K_3}\\operatorname{sgn}p_{K_3,K_1}=-1$."
+        },
+        "dependencies": "Elementary path/cycle structure of a union of two matchings.",
+        "domains": "$n\\in\\mathbb N$; half diagrams $K,L,K_1,K_2,K_3$ on $n$ points; $S\\subseteq\\{0..n-1\\}$; $a,b,c\\in\\{0..n-1\\}$.",
+        "evidence": {
+          "audit_sha256": "c66a2292d9407329bc9cf756609215969a7b6c5b4d76381e32d8c4a4f0d4bcb1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f8affaac7b02de4f1ddfbd42f12a19223207ea3270feff1808f9a580ea8af1f7"
+        },
+        "nonvacuity": "E.g. $n=7$, $S=\\{3\\}$, $\\{a,b,c\\}=\\{0,1,2\\}$ (note, proof of Lemma subset), with any perfect matchings of the 4-point complements.",
+        "preparer": "site-publication-95b554692ed0ac245bd9e794a978c6107936e142",
+        "reviewer": "site-review-JrlFP5kFV_jBckoKaqGRW4Ufa9ezjRIY_aB0jz2DWJ4",
+        "source_sha256": "5f93959fd36bd0ff8f3a9c494182d3ab5b575d56ccbd5e9f93d7c3573716c682",
+        "target_digest": "6462fd873f7a5d18328bc85a5646ff3d507577f20a3b206008f2dca86071ebad"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "95b554692ed0ac245bd9e794a978c6107936e142",
         "sha256": "5f93959fd36bd0ff8f3a9c494182d3ab5b575d56ccbd5e9f93d7c3573716c682"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6462fd873f7a5d18328bc85a5646ff3d507577f20a3b206008f2dca86071ebad"
     }
   }

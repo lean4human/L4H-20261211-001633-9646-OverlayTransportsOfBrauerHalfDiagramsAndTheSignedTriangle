@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A Brauer half diagram on $\\{0,\\dots,n-1\\}$ is a through set $T$ (an $r$-subset) together with a perfect matching of its complement. The overlay of $K,L$ is the multigraph on $\\{0,\\dots,n-1\\}$ formed by the matching edges of both. The transport $p_{K,L}$ is the bijection $T_K\\to T_L$ (an element of $\\Sym_r$ via increasing labellings) if each through vertex of $K$ is connected in the overlay to exactly one through vertex of $L$, and $0$ otherwise; its sign is the sign of that permutation. (i) If $T_K=T_L$, or $|T_K|=|T_L|$ and $|T_K\\cap T_L|=|T_K|-1$, then the transport is nonzero in both directions, reversal gives the inverse, and equal through sets give the identity. (ii) If $a,b,c$ are distinct points outside $S$ and $K_1,K_2,K_3$ have through sets $S\\cup\\{a,b\\}$, $S\\cup\\{a,c\\}$, $S\\cup\\{b,c\\}$, then $\\operatorname{sgn}p_{K_1,K_2}\\operatorname{sgn}p_{K_2,K_3}\\operatorname{sgn}p_{K_3,K_1}=-1$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n/-- A Brauer half diagram on `{0,…,n-1}` (note §1: an `r`-subset `T` of through vertices and\na perfect matching of its complement), encoded as an involution `h` of `Fin n` whose fixed\npoints are exactly the through vertices and which pairs the remaining vertices. -/\ndef HalfInvol (n : ℕ) (h : Fin n → Fin n) : Prop := ∀ x, h (h x) = x\n\n/-- Through set of a half diagram: its fixed points. -/\ndef halfThrough (n : ℕ) (h : Fin n → Fin n) : Finset (Fin n) :=\n  Finset.univ.filter (fun x => h x = x)\n\n/-- Overlay of `K` and `L` in the middle row (note §3): the complement-matching edges of both\nhalf diagrams, as a multigraph on `Fin n`. -/\ndef overlayAdj (n : ℕ) (K L : Fin n → Fin n) (u v : Fin n) : Prop :=\n  (K u ≠ u ∧ K u = v) ∨ (L u ≠ u ∧ L u = v)\n\n/-- Connectivity in the overlay. -/\ndef overlayConn (n : ℕ) (K L : Fin n → Fin n) : Fin n → Fin n → Prop :=\n  Relation.ReflTransGen (overlayAdj n K L)\n\n/-- Sign of the transport `f : T → T'` computed in the increasing labels of the two through\nsets: `(-1)^(number of inversions)`; since both labellings are increasing, inversions of the labelled\npermutation in `𝔖_r` are exactly the pairs `x < x'` in `T` with `f x' < f x`. -/\ndef transportSign (n : ℕ) (T : Finset (Fin n)) (f : Fin n → Fin n) : ℤ :=\n  (-1) ^ ((T ×ˢ T).filter (fun p => p.1 < p.2 ∧ f p.2 < f p.1)).card\n\n/-- Lemma (note §3, overlay lemma). -/\ndef wishpool_target_prop : Prop :=\n  -- nonzero transport for equal or adjacent through sets, identity for equal ones,\n  -- reversal gives the inverse\n  (∀ (n : ℕ) (K L : Fin n → Fin n), HalfInvol n K → HalfInvol n L →\n    (halfThrough n K = halfThrough n L ∨\n      ((halfThrough n K).card = (halfThrough n L).card ∧\n        (halfThrough n K ∩ halfThrough n L).card + 1 = (halfThrough n K).card)) →\n    (∀ x ∈ halfThrough n K, ∃! y, y ∈ halfThrough n L ∧ overlayConn n K L x y) ∧\n    (∀ y ∈ halfThrough n L, ∃! x, x ∈ halfThrough n K ∧ overlayConn n K L x y) ∧\n    (∀ x y, overlayConn n K L x y ↔ overlayConn n L K y x) ∧\n    (halfThrough n K = halfThrough n L →\n      ∀ x ∈ halfThrough n K, ∀ y ∈ halfThrough n L, overlayConn n K L x y → y = x)) ∧\n  -- the signed triangle\n  (∀ (n : ℕ) (S : Finset (Fin n)) (a b c : Fin n),\n    a ≠ b → a ≠ c → b ≠ c → a ∉ S → b ∉ S → c ∉ S →\n    ∀ K₁ K₂ K₃ : Fin n → Fin n, HalfInvol n K₁ → HalfInvol n K₂ → HalfInvol n K₃ →\n      halfThrough n K₁ = insert a (insert b S) →\n      halfThrough n K₂ = insert a (insert c S) →\n      halfThrough n K₃ = insert b (insert c S) →\n      ∀ f₁₂ f₂₃ f₃₁ : Fin n → Fin n,\n        (∀ x ∈ halfThrough n K₁, f₁₂ x ∈ halfThrough n K₂ ∧ overlayConn n K₁ K₂ x (f₁₂ x)) →\n        (∀ x ∈ halfThrough n K₂, f₂₃ x ∈ halfThrough n K₃ ∧ overlayConn n K₂ K₃ x (f₂₃ x)) →\n        (∀ x ∈ halfThrough n K₃, f₃₁ x ∈ halfThrough n K₁ ∧ overlayConn n K₃ K₁ x (f₃₁ x)) →\n        transportSign n (halfThrough n K₁) f₁₂ * transportSign n (halfThrough n K₂) f₂₃ *\n          transportSign n (halfThrough n K₃) f₃₁ = -1)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-95b554692ed0ac245bd9e794a978c6107936e142",
+  "reading": {
+    "en": {
+      "contribution": "The overlay of two matchings is a union of paths and cycles, which is enough to read off the transport when the through sets agree or differ by one vertex. The triangle sign is computed by following the overlay paths among the three through sets.",
+      "credit": "Proved in the note by Ma and Zhang; the note says it retains Dong's signed-triangle mechanism.",
+      "motivation": "These transports are the nonzero entries of the sandwich matrices of Brauer principal factors. The negative triangle is the source of the sign obstruction and of the 3-cycle in the odd-index families.",
+      "statement": "A Brauer half diagram on $\\{0,\\dots,n-1\\}$ is a through set $T$ (an $r$-subset) together with a perfect matching of its complement. The overlay of $K,L$ is the multigraph on $\\{0,\\dots,n-1\\}$ formed by the matching edges of both. The transport $p_{K,L}$ is the bijection $T_K\\to T_L$ (an element of $\\Sym_r$ via increasing labellings) if each through vertex of $K$ is connected in the overlay to exactly one through vertex of $L$, and $0$ otherwise; its sign is the sign of that permutation. (i) If $T_K=T_L$, or $|T_K|=|T_L|$ and $|T_K\\cap T_L|=|T_K|-1$, then the transport is nonzero in both directions, reversal gives the inverse, and equal through sets give the identity. (ii) If $a,b,c$ are distinct points outside $S$ and $K_1,K_2,K_3$ have through sets $S\\cup\\{a,b\\}$, $S\\cup\\{a,c\\}$, $S\\cup\\{b,c\\}$, then $\\operatorname{sgn}p_{K_1,K_2}\\operatorname{sgn}p_{K_2,K_3}\\operatorname{sgn}p_{K_3,K_1}=-1$.",
+      "title": "Overlay transports of Brauer half diagrams and the signed triangle"
+    },
+    "zh": {
+      "contribution": "两个匹配的叠加是路与圈的并,这足以在贯穿集相同或相差一个顶点时读出传输。三角形的符号则通过沿三个贯穿集之间的叠加路径计算得到。",
+      "credit": "由 Ma 与 Zhang 在笔记中证明;笔记指出它保留了 Dong 的带符号三角形机制。",
+      "motivation": "这些传输是 Brauer 主因子夹心矩阵的非零元。负三角形是符号障碍以及奇指标族中 3-圈的来源。",
+      "statement": "$\\{0,\\dots,n-1\\}$ 上的 Brauer 半图由一个贯穿集 $T$($r$ 元子集)及其补集上的完美匹配构成。$K,L$ 的叠加是 $\\{0,\\dots,n-1\\}$ 上由两者的匹配边构成的多重图。若 $K$ 的每个贯穿点在叠加中恰与 $L$ 的一个贯穿点相连,则传输 $p_{K,L}$ 是由此诱导的双射 $T_K\\to T_L$(通过递增标号视为 $\\Sym_r$ 的元素),否则为 $0$;其符号为该置换的符号。(i) 若 $T_K=T_L$,或 $|T_K|=|T_L|$ 且 $|T_K\\cap T_L|=|T_K|-1$,则两个方向的传输都非零,反向传输是逆元,贯穿集相同时传输为恒等。(ii) 若 $a,b,c$ 是 $S$ 之外互异的点,$K_1,K_2,K_3$ 的贯穿集分别为 $S\\cup\\{a,b\\}$、$S\\cup\\{a,c\\}$、$S\\cup\\{b,c\\}$,则 $\\operatorname{sgn}p_{K_1,K_2}\\operatorname{sgn}p_{K_2,K_3}\\operatorname{sgn}p_{K_3,K_1}=-1$。",
+      "title": "Brauer 半图的叠加传输与带符号三角形"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-001633-9646-OverlayTransportsOfBrauerHalfDiagramsAndTheSignedTriangle",
+  "review_scope": {
+    "boundary_cases": "$S$ may be empty ($r=2$). $T_K\\cap T_L$ vertices are isolated in the overlay and transport to themselves.",
+    "correspondence": {
+      "conclusion": "Nonzero transport, identity for equal through sets, inverse under reversal, and triangle sign product $-1$.",
+      "correspondence": "Half diagrams are involutions of Fin n: the fixed points are the through set and the 2-cycles are the complement matching. This is a bijective encoding of the definition in §1. The overlay is the union of both matchings. Nonzero transport is encoded as a unique connected through vertex in each direction, and identity transport for equal through sets is stated explicitly. 'Differ by one vertex' is encoded as equal cardinality with an intersection one smaller. For the triangle, the hypotheses on a, b, c and S match the source (distinct, outside S). The sign uses the inversion count in the increasing labellings, which is the sign of the labelled transport in 𝔖_r. The conclusion is a product of −1 over any transport functions, which are uniquely determined on the through sets.",
+      "definitions": "A Brauer half diagram on $\\{0,\\dots,n-1\\}$: a through set $T$ ($r$-subset) and a perfect matching of its complement. Overlay of $K$, $L$: the multigraph on $\\{0,\\dots,n-1\\}$ with the complement-matching edges of both. Transport $p_{K,L}$: if each through vertex of $K$ is connected in the overlay to exactly one through vertex of $L$, the induced bijection $T_K\\to T_L$ (an element of $\\Sym_r$ via the increasing labellings); otherwise $0$. Sign of a transport: sign of that element of $\\Sym_r$.",
+      "hypotheses": "As in quantifiers; the complement matchings are arbitrary.",
+      "reviewer": "site-review-JrlFP5kFV_jBckoKaqGRW4Ufa9ezjRIY_aB0jz2DWJ4",
+      "scope": "Original curated target direct-2024ccd46ed1c3ba6da249cc / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "A Brauer half diagram on $\\{0,\\dots,n-1\\}$ is a through set $T$ (an $r$-subset) together with a perfect matching of its complement. The overlay of $K,L$ is the multigraph on $\\{0,\\dots,n-1\\}$ formed by the matching edges of both. The transport $p_{K,L}$ is the bijection $T_K\\to T_L$ (an element of $\\Sym_r$ via increasing labellings) if each through vertex of $K$ is connected in the overlay to exactly one through vertex of $L$, and $0$ otherwise; its sign is the sign of that permutation. (i) If $T_K=T_L$, or $|T_K|=|T_L|$ and $|T_K\\cap T_L|=|T_K|-1$, then the transport is nonzero in both directions, reversal gives the inverse, and equal through sets give the identity. (ii) If $a,b,c$ are distinct points outside $S$ and $K_1,K_2,K_3$ have through sets $S\\cup\\{a,b\\}$, $S\\cup\\{a,c\\}$, $S\\cup\\{b,c\\}$, then $\\operatorname{sgn}p_{K_1,K_2}\\operatorname{sgn}p_{K_2,K_3}\\operatorname{sgn}p_{K_3,K_1}=-1$."
+    },
+    "dependencies": "Elementary path/cycle structure of a union of two matchings.",
+    "domains": "$n\\in\\mathbb N$; half diagrams $K,L,K_1,K_2,K_3$ on $n$ points; $S\\subseteq\\{0..n-1\\}$; $a,b,c\\in\\{0..n-1\\}$.",
+    "nonvacuity": "E.g. $n=7$, $S=\\{3\\}$, $\\{a,b,c\\}=\\{0,1,2\\}$ (note, proof of Lemma subset), with any perfect matchings of the 4-point complements.",
+    "preparer": "site-publication-95b554692ed0ac245bd9e794a978c6107936e142",
+    "reviewer": "site-review-JrlFP5kFV_jBckoKaqGRW4Ufa9ezjRIY_aB0jz2DWJ4",
+    "source_sha256": "5f93959fd36bd0ff8f3a9c494182d3ab5b575d56ccbd5e9f93d7c3573716c682",
+    "target_digest": "6462fd873f7a5d18328bc85a5646ff3d507577f20a3b206008f2dca86071ebad"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 127, 129, 131",
+    "path": "README.md",
+    "prior_credit": "Proved in the note by Ma and Zhang; the note says it retains Dong's signed-triangle mechanism.",
+    "revision": "95b554692ed0ac245bd9e794a978c6107936e142",
+    "sha256": "5f93959fd36bd0ff8f3a9c494182d3ab5b575d56ccbd5e9f93d7c3573716c682"
+  },
+  "source_digest": "5f93959fd36bd0ff8f3a9c494182d3ab5b575d56ccbd5e9f93d7c3573716c682",
+  "sources": {
+    "README.md": {
+      "sha256": "5f93959fd36bd0ff8f3a9c494182d3ab5b575d56ccbd5e9f93d7c3573716c682"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A Brauer half diagram on `{0,…,n-1}` (note §1: an `r`-subset `T` of through vertices and\na perfect matching of its complement), encoded as an involution `h` of `Fin n` whose fixed\npoints are exactly the through vertices and which pairs the remaining vertices. -/\ndef HalfInvol (n : ℕ) (h : Fin n → Fin n) : Prop := ∀ x, h (h x) = x\n\n/-- Through set of a half diagram: its fixed points. -/\ndef halfThrough (n : ℕ) (h : Fin n → Fin n) : Finset (Fin n) :=\n  Finset.univ.filter (fun x => h x = x)\n\n/-- Overlay of `K` and `L` in the middle row (note §3): the complement-matching edges of both\nhalf diagrams, as a multigraph on `Fin n`. -/\ndef overlayAdj (n : ℕ) (K L : Fin n → Fin n) (u v : Fin n) : Prop :=\n  (K u ≠ u ∧ K u = v) ∨ (L u ≠ u ∧ L u = v)\n\n/-- Connectivity in the overlay. -/\ndef overlayConn (n : ℕ) (K L : Fin n → Fin n) : Fin n → Fin n → Prop :=\n  Relation.ReflTransGen (overlayAdj n K L)\n\n/-- Sign of the transport `f : T → T'` computed in the increasing labels of the two through\nsets: `(-1)^(number of inversions)`; since both labellings are increasing, inversions of the labelled\npermutation in `𝔖_r` are exactly the pairs `x < x'` in `T` with `f x' < f x`. -/\ndef transportSign (n : ℕ) (T : Finset (Fin n)) (f : Fin n → Fin n) : ℤ :=\n  (-1) ^ ((T ×ˢ T).filter (fun p => p.1 < p.2 ∧ f p.2 < f p.1)).card\n\n/-- Lemma (note §3, overlay lemma). -/\ndef wishpool_target_prop : Prop :=\n  -- nonzero transport for equal or adjacent through sets, identity for equal ones,\n  -- reversal gives the inverse\n  (∀ (n : ℕ) (K L : Fin n → Fin n), HalfInvol n K → HalfInvol n L →\n    (halfThrough n K = halfThrough n L ∨\n      ((halfThrough n K).card = (halfThrough n L).card ∧\n        (halfThrough n K ∩ halfThrough n L).card + 1 = (halfThrough n K).card)) →\n    (∀ x ∈ halfThrough n K, ∃! y, y ∈ halfThrough n L ∧ overlayConn n K L x y) ∧\n    (∀ y ∈ halfThrough n L, ∃! x, x ∈ halfThrough n K ∧ overlayConn n K L x y) ∧\n    (∀ x y, overlayConn n K L x y ↔ overlayConn n L K y x) ∧\n    (halfThrough n K = halfThrough n L →\n      ∀ x ∈ halfThrough n K, ∀ y ∈ halfThrough n L, overlayConn n K L x y → y = x)) ∧\n  -- the signed triangle\n  (∀ (n : ℕ) (S : Finset (Fin n)) (a b c : Fin n),\n    a ≠ b → a ≠ c → b ≠ c → a ∉ S → b ∉ S → c ∉ S →\n    ∀ K₁ K₂ K₃ : Fin n → Fin n, HalfInvol n K₁ → HalfInvol n K₂ → HalfInvol n K₃ →\n      halfThrough n K₁ = insert a (insert b S) →\n      halfThrough n K₂ = insert a (insert c S) →\n      halfThrough n K₃ = insert b (insert c S) →\n      ∀ f₁₂ f₂₃ f₃₁ : Fin n → Fin n,\n        (∀ x ∈ halfThrough n K₁, f₁₂ x ∈ halfThrough n K₂ ∧ overlayConn n K₁ K₂ x (f₁₂ x)) →\n        (∀ x ∈ halfThrough n K₂, f₂₃ x ∈ halfThrough n K₃ ∧ overlayConn n K₂ K₃ x (f₂₃ x)) →\n        (∀ x ∈ halfThrough n K₃, f₃₁ x ∈ halfThrough n K₁ ∧ overlayConn n K₃ K₁ x (f₃₁ x)) →\n        transportSign n (halfThrough n K₁) f₁₂ * transportSign n (halfThrough n K₂) f₂₃ *\n          transportSign n (halfThrough n K₃) f₃₁ = -1)\n",
+    "state": "preparing",
+    "target_digest": "6462fd873f7a5d18328bc85a5646ff3d507577f20a3b206008f2dca86071ebad"
+  },
+  "target_id": "proposition"
+}
