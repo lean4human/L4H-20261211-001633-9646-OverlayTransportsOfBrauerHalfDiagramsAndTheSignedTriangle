@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-001633-9646-OverlayTransportsOfBrauerHalfDiagramsAndTheSignedTriangle",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "A Brauer half diagram on $\\{0,\\dots,n-1\\}$ is a through set $T$ (an $r$-subset) together with a perfect matching of its complement. The overlay of $K,L$ is the multigraph on $\\{0,\\dots,n-1\\}$ formed by the matching edges of both. The transport $p_{K,L}$ is the bijection $T_K\\to T_L$ (an element of $\\Sym_r$ via increasing labellings) if each through vertex of $K$ is connected in the overlay to exactly one through vertex of $L$, and $0$ otherwise; its sign is the sign of that permutation. (i) If $T_K=T_L$, or $|T_K|=|T_L|$ and $|T_K\\cap T_L|=|T_K|-1$, then the transport is nonzero in both directions, reversal gives the inverse, and equal through sets give the identity. (ii) If $a,b,c$ are distinct points outside $S$ and $K_1,K_2,K_3$ have through sets $S\\cup\\{a,b\\}$, $S\\cup\\{a,c\\}$, $S\\cup\\{b,c\\}$, then $\\operatorname{sgn}p_{K_1,K_2}\\operatorname{sgn}p_{K_2,K_3}\\operatorname{sgn}p_{K_3,K_1}=-1$.",
+          "title": "Overlay transports of Brauer half diagrams and the signed triangle",
+          "value": "These transports are the nonzero entries of the sandwich matrices of Brauer principal factors. The negative triangle is the source of the sign obstruction and of the 3-cycle in the odd-index families.\n\nThe overlay of two matchings is a union of paths and cycles, which is enough to read off the transport when the through sets agree or differ by one vertex. The triangle sign is computed by following the overlay paths among the three through sets."
+        },
+        "zh": {
+          "statement": "$\\{0,\\dots,n-1\\}$ 上的 Brauer 半图由一个贯穿集 $T$($r$ 元子集)及其补集上的完美匹配构成。$K,L$ 的叠加是 $\\{0,\\dots,n-1\\}$ 上由两者的匹配边构成的多重图。若 $K$ 的每个贯穿点在叠加中恰与 $L$ 的一个贯穿点相连,则传输 $p_{K,L}$ 是由此诱导的双射 $T_K\\to T_L$(通过递增标号视为 $\\Sym_r$ 的元素),否则为 $0$;其符号为该置换的符号。(i) 若 $T_K=T_L$,或 $|T_K|=|T_L|$ 且 $|T_K\\cap T_L|=|T_K|-1$,则两个方向的传输都非零,反向传输是逆元,贯穿集相同时传输为恒等。(ii) 若 $a,b,c$ 是 $S$ 之外互异的点,$K_1,K_2,K_3$ 的贯穿集分别为 $S\\cup\\{a,b\\}$、$S\\cup\\{a,c\\}$、$S\\cup\\{b,c\\}$,则 $\\operatorname{sgn}p_{K_1,K_2}\\operatorname{sgn}p_{K_2,K_3}\\operatorname{sgn}p_{K_3,K_1}=-1$。",
+          "title": "Brauer 半图的叠加传输与带符号三角形",
+          "value": "这些传输是 Brauer 主因子夹心矩阵的非零元。负三角形是符号障碍以及奇指标族中 3-圈的来源。\n\n两个匹配的叠加是路与圈的并,这足以在贯穿集相同或相差一个顶点时读出传输。三角形的符号则通过沿三个贯穿集之间的叠加路径计算得到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 127, 129, 131",
+        "path": "README.md",
+        "prior_credit": "Proved in the note by Ma and Zhang; the note says it retains Dong's signed-triangle mechanism.",
+        "revision": "95b554692ed0ac245bd9e794a978c6107936e142",
+        "sha256": "5f93959fd36bd0ff8f3a9c494182d3ab5b575d56ccbd5e9f93d7c3573716c682"
+      },
+      "state": "preparing",
+      "target_digest": "6462fd873f7a5d18328bc85a5646ff3d507577f20a3b206008f2dca86071ebad"
+    }
+  }
 }
